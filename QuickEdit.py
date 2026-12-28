@@ -48,13 +48,12 @@ class QuickEditCommand(sublime_plugin.TextCommand):
 	########################################################################
 	def searchForStyles(self):
 		# getting the first tag if the current line
-		firstTag = re.search('^[^<]*<(.*?)>', self.curLineTxt).group(1)
-		
-		# search for the tag name
-		tagName = re.search('^([a-zA-Z]+)', firstTag).group(1)
-		if not tagName:
+		tag = re.search('^[^<]*<(([a-zA-Z]+).*?)>', self.curLineTxt)
+		if not tag:
 			self.showError('Impossible de récuperer la balise')
 			return False
+
+		firstTag, tagName = tag.groups()
 
 		# first for all the class names
 		className = re.findall('class="(.*?)"', firstTag)
